@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle de Tarefas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body id="corpo-pagina" class="bg-light text-dark transition-base">
+
+    <nav id="navbar-principal" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-check2-square text-primary"></i> Gestor de Tarefas
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <button onclick="alternarModoEscuro()" class="btn btn-outline-secondary btn-sm" id="btn-tema" title="Alternar Modo Escuro">
+                    <i class="bi bi-moon-fill" id="icone-tema"></i>
+                </button>
+                
+                {% if session.get('usuario_id') %}
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm">Sair</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-warning alert-dismissible fade show shadow-sm" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const modoSalvo = localStorage.getItem('modoEscuro');
+            if (modoSalvo === 'ativo') {
+                ativarModoEscuro(true);
+            }
+        });
+
+        function alternarModoEscuro() {
+            const corpo = document.getElementById('corpo-pagina');
+            const ativo = corpo.classList.contains('bg-light');
+            ativarModoEscuro(ativo);
+            
+            if (ativo) {
+                localStorage.setItem('modoEscuro', 'ativo');
+            } else {
+                localStorage.setItem('modoEscuro', 'inativo');
+            }
+        }
+
+        function ativarModoEscuro(ativar) {
+            const corpo = document.getElementById('corpo-pagina');
+            const navbar = document.getElementById('navbar-principal');
+            const icone = document.getElementById('icone-tema');
+
+            if (ativar) {
+                corpo.classList.replace('bg-light', 'bg-dark');
+                corpo.classList.replace('text-dark', 'text-light');
+                navbar.classList.replace('navbar-light', 'navbar-dark');
+                navbar.classList.replace('bg-white', 'bg-black');
+                icone.classList.replace('bi-moon-fill', 'bi-sun-fill');
+            } else {
+                corpo.classList.replace('bg-dark', 'bg-light');
+                corpo.classList.replace('text-light', 'text-dark');
+                navbar.classList.replace('navbar-dark', 'navbar-light');
+                navbar.classList.replace('bg-black', 'bg-white');
+                icone.classList.replace('bi-sun-fill', 'bi-moon-fill');
+            }
+        }
+    </script>
+</body>
+</html>

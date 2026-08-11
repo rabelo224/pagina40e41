@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">Criar Conta</h3>
+                
+                <form action="{{ url_for('auth.registro') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="nome" name="nome" required placeholder="Seu nome completo">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="seuemail@exemplo.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="senha" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="senha" name="senha" required placeholder="Digite uma senha forte">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-2">Registar</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <small>Já tem uma conta? <a href="{{ url_for('auth.login') }}">Faça login</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

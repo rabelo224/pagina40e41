@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Progresso das Tarefas</h2>
+        <p class="text-muted mb-0">Acompanhe visualmente o status das suas atividades.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left me-1"></i> Voltar ao Painel
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 p-4">
+            <div class="card-body text-center">
+                <h5 class="card-title fw-bold mb-4">Distribuição por Status</h5>
+                
+                <div style="position: relative; height:300px; width:100%">
+                    <canvas id="graficoProgresso"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        fetch('/api/progresso-tarefas')
+            .then(response => response.json())
+            .then(data => {
+                const ctx = document.getElementById('graficoProgresso').getContext('2d');
+                
+                new Chart(ctx, {
+                    type: 'doughnut', // Pode alterar para 'bar' se preferir gráfico de barras
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Quantidade de Tarefas',
+                            data: data.valores,
+                            backgroundColor: [
+                                '#ffc107', // Amarelo (Pendente)
+                                '#0dcaf0', // Azul (Em andamento)
+                                '#198754'  // Verde (Concluída)
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(error => console.error('Erro ao carregar dados do gráfico:', error));
+    });
+</script>
+{% endblock %}
